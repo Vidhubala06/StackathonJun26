@@ -4,8 +4,13 @@
   --dark: #223322;
   --cream: #f8f7f2;
 }
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Roboto', sans-serif;
   color: #333;
 }
 h1,
@@ -13,15 +18,11 @@ h2,
 h3,
 h4,
 h5,
-.brand-font {
-  font-family: 'Playfair Display', serif;
-}
 a {
   text-decoration: none;
 }
 .eyebrow {
   color: var(--green);
-  text-transform: uppercase;
   letter-spacing: 2px;
   font-weight: 600;
   font-size: 0.8rem;
@@ -259,7 +260,7 @@ a {
   padding: 80px 0;
   background:
     linear-gradient(rgba(34, 51, 34, 0.85), rgba(34, 51, 34, 0.85)),
-    url('https://livedemo00.template-help.com/wt_prod-10492/theme/images/bg-image-2.png');
+    url('assets/bg-image-2.webp');
   background-size: cover;
   color: #fff;
 }
@@ -358,7 +359,6 @@ a {
 .vertical-divider {
   width: 1px;
   height: 90px;
-  background: #ddd;
   margin-top: 6px;
 }
 

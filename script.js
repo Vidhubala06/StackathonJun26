@@ -31,13 +31,13 @@ contactForm.addEventListener('submit', function (e) {
     clearError(firstName);
   }
 
-  // Last Name: required, letters only, min 2 characters
+  // Last Name: required, letters only, min 1 character
   const lastName = document.getElementById('lastName');
   if (lastName.value.trim() === '') {
     setError(lastName, 'Last name is required.');
     isValid = false;
   } else if (lastName.value.trim().length < 1) {
-    setError(lastName, 'Last name must be at least 1 characters.');
+    setError(lastName, 'Last name must be at least 1 character.');
     isValid = false;
   } else if (!namePattern.test(lastName.value.trim())) {
     setError(lastName, 'Last name can only contain letters.');
@@ -74,10 +74,13 @@ contactForm.addEventListener('submit', function (e) {
     clearError(email);
   }
 
-  // Phone: optional, but if filled must be 7-15 digits (allows +, -, spaces, parentheses)
+  // Phone: required, 7-15 characters (allows +, -, spaces, parentheses)
   const phone = document.getElementById('phone');
   const phonePattern = /^[0-9+\-\s()]{7,15}$/;
-  if (phone.value.trim() !== '' && !phonePattern.test(phone.value.trim())) {
+  if (phone.value.trim() === '') {
+    setError(phone, 'Phone number is required.');
+    isValid = false;
+  } else if (!phonePattern.test(phone.value.trim())) {
     setError(
       phone,
       'Enter a valid phone number (7-15 digits, may include +, -, spaces).',
@@ -88,17 +91,38 @@ contactForm.addEventListener('submit', function (e) {
   }
 
   if (isValid) {
+    // 1. Log all form data to the console
+    console.log('---- Form Submitted ----');
+    console.log({
+      firstName: firstName.value.trim(),
+      lastName: lastName.value.trim(),
+      email: email.value.trim(),
+      phone: phone.value.trim(),
+      message: message.value.trim(),
+    });
+
+    // 2. Show the specific thank-you message
+    formSuccess.innerHTML =
+      '<i class="bi bi-check-circle me-2"></i>Thank you for getting in touch. One of our team members will reply shortly. During busy periods, it can take up to 24 hours.';
     formSuccess.classList.remove('d-none');
+
     contactForm.reset();
+    document.querySelectorAll('.underline-input').forEach(function (field) {
+      field.classList.remove('is-valid');
+    });
+
+    formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
     setTimeout(function () {
       formSuccess.classList.add('d-none');
-    }, 4000);
+    }, 10000);
   } else {
     formSuccess.classList.add('d-none');
   }
 });
 
 // Clear red state as soon as user starts correcting the field
+// (moved OUTSIDE the submit handler — attached only once, on page load)
 document.querySelectorAll('.underline-input').forEach(function (field) {
   field.addEventListener('input', function () {
     clearError(field);
